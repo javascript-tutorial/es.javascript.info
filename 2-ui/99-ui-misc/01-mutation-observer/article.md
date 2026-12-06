@@ -128,7 +128,7 @@ Un fragmento de código en HTML se ve así:
 ...
 ```
 
-Para mejorar la legibilidad y, al mismo tiempo, embellecer el sitio, usaremos una biblioteca de resaltado de sintaxis de JavaScript, como [Prism.js](https://prismjs.com/). Para obtener resaltado de sintaxis para el fragmento anterior en Prism, se llama a `Prism.highlightElement(pre)`, que examina el contenido de esos elementos `pre` y les agrega etiquetas y estilos especiales para aplicar el resaltado de sintaxis con colores, similar al que ves en los ejemplos de esta página.
+Para mejorar la legibilidad y, al mismo tiempo, embellecer el sitio, usaremos una librería de resaltado de sintaxis de JavaScript, como [Prism.js](https://prismjs.com/). Para obtener resaltado de sintaxis para el fragmento anterior en Prism, se llama a `Prism.highlightElement(pre)`, que examina el contenido de esos elementos `pre` y les agrega etiquetas y estilos especiales para aplicar el resaltado de sintaxis con colores, similar al que ves en los ejemplos de esta página.
 
 ¿Cuándo debemos ejecutar exactamente ese método de resaltado? Podemos hacerlo en el evento `DOMContentLoaded` o colocar el script al final de la página. En cuanto el DOM esté listo, buscamos los elementos `pre[class*="language"]` y llamamos a `Prism.highlightElement` para cada uno:
 
