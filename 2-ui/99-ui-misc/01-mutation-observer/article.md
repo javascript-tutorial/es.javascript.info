@@ -133,7 +133,7 @@ Para mejorar la legibilidad y, al mismo tiempo, embellecer el sitio, usaremos un
 ¿Cuándo debemos ejecutar exactamente ese método de resaltado? Podemos hacerlo en el evento `DOMContentLoaded` o colocar el script al final de la página. En cuanto el DOM esté listo, buscamos los elementos `pre[class*="language"]` y llamamos a `Prism.highlightElement` para cada uno:
 
 ```js
-// resaltar todos los fragmentos de código en la página
+// resaltar todos los fragmentos de código de la página
 document.querySelectorAll('pre[class*="language"]').forEach(elem => Prism.highlightElement(elem));
 ```
 
