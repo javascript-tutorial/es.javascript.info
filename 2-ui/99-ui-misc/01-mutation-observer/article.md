@@ -128,13 +128,13 @@ Tal fragmento en un markup HTML se ve como esto:
 ...
 ```
 
-Para mejorar la legibilidad y al mismo tiempo embellecerlo, usaremos una librería JavaScript de "highlighting" para resaltar elementos de nuestro sitio, por ejemplo [Prism.js](https://prismjs.com/). Para obtener sintaxis resaltada para el fragmento de arriba en Prism, llamamos a `Prism.highlightElem(pre)`, que examina el contenido de tales elementos y les agrega tags y styles especiales para obtener sintaxis resaltada con color, similares a los que ves en esta página.
+Para mejorar la legibilidad y, al mismo tiempo, embellecer el sitio, usaremos una biblioteca de resaltado de sintaxis de JavaScript, como [Prism.js](https://prismjs.com/). Para obtener resaltado de sintaxis para el fragmento anterior en Prism, se llama a `Prism.highlightElement(pre)`, que examina el contenido de esos elementos `pre` y les agrega etiquetas y estilos especiales para aplicar el resaltado de sintaxis con colores, similar al que ves en los ejemplos de esta página.
 
-¿Exactamente cuándo ejecutar tal método de highlighting? Bien, podemos hacerlo en el evento `DOMContentLoaded`, o poner el script al final de la página. En el momento en que tenemos nuestro DOM listo buscamos los elementos `pre[class*="language"]` y llamamos `Prism.highlightElem` en ellos:
+¿Cuándo debemos ejecutar exactamente ese método de resaltado? Podemos hacerlo en el evento `DOMContentLoaded` o colocar el script al final de la página. En cuanto el DOM esté listo, buscamos los elementos `pre[class*="language"]` y llamamos a `Prism.highlightElement` para cada uno:
 
 ```js
-// resaltar todos los fragmentos de código en la página
-document.querySelectorAll('pre[class*="language"]').forEach(Prism.highlightElem);
+// resaltar todos los fragmentos de código de la página
+document.querySelectorAll('pre[class*="language"]').forEach(elem => Prism.highlightElement(elem));
 ```
 
 Todo es simple hasta ahora, ¿verdad? Buscamos fragmentos de código en HTML y los resaltamos.
@@ -146,9 +146,9 @@ let article = /* busca contenido nuevo desde un servidor */
 articleElem.innerHTML = article;
 ```
 
-El nuevo elemento HTML `article` puede contener fragmentos de código. Necesitamos llamar `Prism.highlightElem` en ellos, de otro modo no se resaltarían.
+El nuevo elemento HTML `article` puede contener fragmentos de código. Necesitamos llamar a `Prism.highlightElement` para ellos; de lo contrario, no se resaltarán.
 
-**¿Dónde y cuándo llamar `Prism.highlightElem` en un artículo cargado dinámicamente?**
+**¿Dónde y cuándo debemos llamar a `Prism.highlightElement` para un artículo cargado dinámicamente?**
 
 Podríamos agregar el llamado al código que carga un "article", como esto:
 
@@ -158,7 +158,7 @@ articleElem.innerHTML = article;
 
 *!*
 let snippets = articleElem.querySelectorAll('pre[class*="language-"]');
-snippets.forEach(Prism.highlightElem);
+snippets.forEach(elem => Prism.highlightElement(elem));
 */!*
 ```
 
